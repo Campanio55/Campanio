@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COMPANIO | Companionship in Pune</title>
+
+    <meta name="description"
+          content="COMPANIO provides companionship in Pune for conversation, friendship, personal time, coffee, outings and social occasions.">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0d12;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            border-bottom: 1px solid #252a34;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 13, 18, 0.96);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 7% 90px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid #8f7646;
+            border-radius: 30px;
+            color: #d6b36a;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            margin: 25px 0 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #a9afbb;
+            font-size: 19px;
+        }
+
+        .buttons {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary {
+            background: #d6b36a;
+            color: #111111;
+        }
+
+        .secondary {
+            border: 1px solid #343a45;
+            color: #ffffff;
+            background: #12151c;
+        }
+
+        section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 7%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .sub {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 40px;
+            color: #a9afbb;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #141821;
+            border: 1px solid #252b36;
+            padding: 28px;
+            border-radius: 17px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #625333;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #a9afbb;
+        }
+
+        .trust {
+            text-align: center;
+        }
+
+        .trust-card {
+            background: #141821;
+            border: 1px solid #252b36;
+            padding: 30px;
+            border-radius: 17px;
+        }
+
+        .trust-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .trust-card p {
+            color: #a9afbb;
+        }
+
+        .review-card {
+            background: #141821;
+            border: 1px solid #252b36;
+            padding: 28px;
+            border-radius: 17px;
+        }
+
+        .stars {
+            color: #d6b36a;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .review-card p {
+            color: #c2c6cf;
+            font-style: italic;
+        }
+
+        .review-name {
+            display: block;
+            margin-top: 15px;
+            color: #ffffff;
+            font-style: normal;
+            font-weight: bold;
+        }
+
+        .contact-box {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            background: #141821;
+            border: 1px solid #252b36;
+            padding: 45px 30px;
+            border-radius: 20px;
+        }
+
+        .contact-box p {
+            color: #a9afbb;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 7%;
+            border-top: 1px solid #252b36;
+            color: #8e949f;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: #a9afbb;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .hero {
+                padding: 75px 5% 65px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        COMPANIO
+    </div>
+
+    <a href="#contact">
+        Enquire
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <span class="badge">
+        PUNE • PROFESSIONAL • COMPANIONSHIP
+    </span>
+
+    <h1>
+        Good company,<br>
+        made comfortable.
+    </h1>
+
+    <p>
+        Enjoy meaningful conversation, friendship and
+        quality personal time with COMPANIO in Pune.
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn primary"
+           href="https://wa.me/919163824782"
+           target="_blank">
+            WhatsApp
+        </a>
+
+        <a class="btn secondary"
+           href="https://t.me/Companiopune"
+           target="_blank">
+            Telegram
+        </a>
+
+        <a class="btn secondary"
+           href="https://www.instagram.com/campanio69/"
+           target="_blank">
+            Instagram
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- SERVICES -->
+
+<section id="services">
+
+    <h2>
+        Our Services
+    </h2>
+
+    <p class="sub">
+        Choose the kind of company that suits your
+        plans, schedule and interests.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>
+                Message & Conversation
+            </h3>
+
+            <p>
+                Enjoy friendly conversations, messages
+                and engaging discussions during your
+                agreed time.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Friendship & Company
+            </h3>
+
+            <p>
+                Spend quality time with someone who
+                enjoys good conversation, laughter and
+                shared interests.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Personal Time
+            </h3>
+
+            <p>
+                Take a break from a busy routine and
+                enjoy relaxed personal time together.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Coffee & Outings
+            </h3>
+
+            <p>
+                Meet for coffee, visit cafés, explore
+                places around Pune or enjoy a casual outing.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Event Company
+            </h3>
+
+            <p>
+                Enjoy company for suitable social events,
+                celebrations and public occasions.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Travel Company
+            </h3>
+
+            <p>
+                Plan suitable trips and city experiences
+                around your schedule.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section>
+
+    <h2>
+        How It Works
+    </h2>
+
+    <p class="sub">
+        A simple way to arrange your experience.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>
+                01 — Enquire
+            </h3>
+
+            <p>
+                Contact us through WhatsApp, Telegram
+                or Instagram.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                02 — Discuss
+            </h3>
+
+            <p>
+                Tell us about your preferred activity,
+                timing and requirements.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                03 — Confirm
+            </h3>
+
+            <p>
+                Availability, arrangements and applicable
+                charges are discussed before confirmation.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                04 — Enjoy Your Time
+            </h3>
+
+            <p>
+                Meet at the agreed location and enjoy
+                your planned time together.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY COMPANIO -->
+
+<section class="trust">
+
+    <h2>
+        Why COMPANIO
+    </h2>
+
+    <p class="sub">
+        Built around communication, comfort and
+        straightforward arrangements.
+    </p>
+
+    <div class="grid">
+
+        <div class="trust-card">
+
+            <div class="trust-icon">
+                💬
+            </div>
+
+            <h3>
+                Easy Communication
+            </h3>
+
+            <p>
+                Contact us through your preferred
+                communication channel.
+            </p>
+
+        </div>
+
+
+        <div class="trust-card">
+
+            <div class="trust-icon">
+                ✓
+            </div>
+
+            <h3>
+                Clear Arrangements
+            </h3>
+
+            <p>
+                Important details are discussed before
+                confirming an arrangement.
+            </p>
+
+        </div>
+
+
+        <div class="trust-card">
+
+            <div class="trust-icon">
+                🔒
+            </div>
+
+            <h3>
+                Privacy
+            </h3>
+
+            <p>
+                Customer enquiries are handled with
+                discretion and respect.
+            </p>
+
+        </div>
+
+
+        <div class="trust-card">
+
+            <div class="trust-icon">
+                🤝
+            </div>
+
+            <h3>
+                Professional
+            </h3>
+
+            <p>
+                We aim to provide friendly, respectful
+                and reliable companionship.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CLIENT FEEDBACK -->
+
+<section>
+
+    <h2>
+        Client Feedback
+    </h2>
+
+    <p class="sub">
+        Feedback shared by clients about their
+        experience with COMPANIO.
+    </p>
+
+    <div class="grid">
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “Outstanding companion service in Pune.
+                Very discreet, professional, and the
+                pricing was exactly as quoted.”
+            </p>
+
+            <span class="review-name">
+                — Sneha K., Pune
+            </span>
+
+        </div>
+
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “I found the service authentic and
+                trustworthy. The communication was clear
+                and the arrangements were transparent.”
+            </p>
+
+            <span class="review-name">
+                — Anjali M., Pune
+            </span>
+
+        </div>
+
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “The team was professional and respectful.
+                Everything was explained clearly before
+                the arrangement.”
+            </p>
+
+            <span class="review-name">
+                — Muskan M., Pune
+            </span>
+
+        </div>
+
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “I was impressed by the genuine approach.
+                The pricing and arrangements were clearly
+                communicated.”
+            </p>
+
+            <span class="review-name">
+                — Poonam T., Pune
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="contact-box">
+
+        <h2>
+            Ready to Enquire?
+        </h2>
+
+        <p>
+            Contact COMPANIO for availability,
+            service details and arrangements.
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn primary"
+               href="https://wa.me/919163824782"
+               target="_blank">
+                WhatsApp
+            </a>
+
+            <a class="btn secondary"
+               href="https://t.me/Companiopune"
+               target="_blank">
+                Telegram
+            </a>
+
+            <a class="btn secondary"
+               href="https://www.instagram.com/campanio69/"
+               target="_blank">
+                Instagram
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>
+        COMPANIO
+    </strong>
+
+    <br>
+
+    Pune, Maharashtra
+
+    <div class="footer-links">
+
+        <a href="https://www.instagram.com/campanio69/"
+           target="_blank">
+            Instagram
+        </a>
+
+        <a href="https://t.me/Companiopune"
+           target="_blank">
+            Telegram
+        </a>
+
+        <a href="https://wa.me/919163824782"
+           target="_blank">
+            WhatsApp
+        </a>
+
+    </div>
+
+    <br>
+
+    © 2026 COMPANIO. All rights reserved.
+
+</footer>
+
+</body>
+</html>
